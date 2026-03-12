@@ -1,0 +1,43 @@
+students = []
+
+def insert_student():
+    sid = int(input("Enter Student ID: "))
+    name = input("Enter Name: ")
+    marks = int(input("Enter Marks: "))
+    students.append([sid, name, marks])
+
+def delete_student():
+    sid = int(input("Enter ID to delete: "))
+    for s in students:
+        if s[0] == sid:
+            students.remove(s)
+            print("Deleted")
+            return
+    print("Student not found")
+
+def search_student():
+    sid = int(input("Enter ID to search: "))
+    for s in students:
+        if s[0] == sid:
+            print("Found:", s)
+            return
+    print("Not found")
+
+def display():
+    for s in students:
+        print(s)
+
+while True:
+    print("1.Insert 2.Delete 3.Search 4.Display 5.Exit")
+    ch = int(input("Enter choice: "))
+    
+    if ch == 1:
+        insert_student()
+    elif ch == 2:
+        delete_student()
+    elif ch == 3:
+        search_student()
+    elif ch == 4:
+        display()
+    else:
+        break
